@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <style>
+        body { background: #fff5f5; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; font-family: 'Segoe UI', sans-serif; overflow: hidden; }
+        .btn { background: #ff4b5c; border: none; padding: 20px 40px; color: white; font-size: 1.5rem; border-radius: 50px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; z-index: 10; }
+        .btn:hover { transform: scale(1.1); box-shadow: 0 10px 20px rgba(255, 75, 92, 0.3); }
+        .particle { position: absolute; pointer-events: none; font-size: 2rem; }
+        h1 { color: #ff4b5c; margin-bottom: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1 id="texto">Para la mejor esposa ❤️</h1>
+    <button class="btn" onclick="lanzarAmor()">¡Haz clic aquí!</button>
+
+    <script>
+        function lanzarAmor() {
+            document.getElementById('texto').innerText = "¡Te amo mucho!";
+            for (let i = 0; i < 30; i++) {
+                crearCorazon();
+            }
+        }
+
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            corazon.className = 'particle';
+            corazon.innerText = '❤️';
+            corazon.style.left = Math.random() * 100 + 'vw';
+            corazon.style.top = '100vh';
+            corazon.style.transition = `transform ${Math.random() * 2 + 1}s linear, opacity ${Math.random() * 2 + 1}s`;
+            document.body.appendChild(corazon);
+
+            setTimeout(() => {
+                corazon.style.transform = `translateY(-120vh) rotate(${Math.random() * 360}deg) scale(${Math.random() * 2})`;
+                corazon.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => corazon.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
